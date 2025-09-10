@@ -1,0 +1,15 @@
+/* Extra custom styles (besides Tailwind) */
+body {
+  font-family: 'Inter', sans-serif;
+}
+
+img.profile-pic {
+  transition: transform 0.3s;
+}
+img.profile-pic:hover {
+  transform: scale(1.05);
+}
+
+button:hover {
+  transform: scale(1.05);
+}

@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ashu | Pro Portfolio</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;700&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <style>
+    body { font-family: 'Fira Code', monospace; transition: background 0.5s, color 0.5s; overflow-x: hidden; }
+    .typing-text { border-right: 2px solid; white-space: nowrap; overflow: hidden; }
+    @keyframes typing { from { width:0; } to { width:100%; } }
+    @keyframes blink { 50% { border-color: transparent; } }
+    .typing-effect { animation: typing 3s steps(40,end), blink 0.7s step-end infinite; }
+
+    /* Project Card 3D Hover */
+    .project-card { position: relative; overflow: hidden; border-radius: 0.5rem; perspective: 1000px; transform-style: preserve-3d; transition: transform 0.5s; }
+    .project-card:hover { transform: rotateY(10deg) rotateX(5deg) scale(1.05); }
+    .project-overlay { position: absolute; top:0; left:0; width:100%; height:100%; background: rgba(0,0,0,0.6); color:white; display:flex; justify-content:center; align-items:center; opacity:0; transition: opacity 0.3s; }
+    .project-card:hover .project-overlay { opacity:1; }
+
+    /* Particle cursor */
+    .particle-cursor { position: absolute; width: 8px; height: 8px; background: #6366f1; border-radius: 50%; pointer-events: none; transform: translate(-50%, -50%); transition: transform 0.1s linear; }
+    
+    /* Skills Section */
+    .skill-fill { height: 1.5rem; width: 0%; border-radius: 9999px; transition: width 2s ease-in-out; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-800 relative">
+
+<!-- Particle Background -->
+<div id="particles-js" class="absolute w-full h-full z-0"></div>
+
+<!-- Hero Section -->
+<section class="py-32 relative z-10 text-center">
+  <h1 class="text-5xl font-bold mb-4" data-aos="fade-down">Hi, I'm Ashu</h1>
+  <p class="text-xl mb-6 typing-text typing-effect" data-aos="fade-up" data-aos-delay="200">🚀 B.Tech CSE | Data Science & Analytics Enthusiast</p>
+</section>
+<!-- About Section -->
+<section id="about" class="py-20">
+  <div class="container mx-auto max-w-4xl text-center" data-aos="fade-up">
+    <h2 class="text-4xl font-bold text-indigo-600 mb-6">About Me</h2>
+    <p>🎓 B.Tech CSE | Guru Kashi University</p>
+    <p>🔍 Passionate about Data Science, Python, Pandas, SQL & Visualization</p>
+    <p>⚡ Coding + Coffee = Perfect Day 😄</p>
+    
+    <!-- Download Resume Button with Neon Glow + Pulse Animation -->
+    <a href="resume.pdf" target="_blank" class="relative inline-block mt-6 px-8 py-3 font-semibold text-white rounded shadow-lg overflow-hidden group">
+      <!-- Neon Glow Background -->
+      <span class="absolute inset-0 bg-gradient-to-r from-indigo-500 via-purple-500 to-indigo-500 blur opacity-60 group-hover:opacity-100 transition duration-500 animate-neon-glow"></span>
+      <!-- Actual Button -->
+      <span class="relative z-10 bg-indigo-600 group-hover:bg-indigo-700 px-8 py-3 rounded shadow-lg transition duration-300 animate-pulse">Download Resume</span>
+    </a>
+  </div>
+</section>
+
+<!-- Add this CSS inside <style> tag -->
+<style>
+  /* Neon Glow Animation */
+  @keyframes neon-glow {
+    0%, 100% { transform: scale(1) rotate(0deg); opacity: 0.6; }
+    50% { transform: scale(1.1) rotate(10deg); opacity: 1; }
+  }
+  .animate-neon-glow {
+    animation: neon-glow 2s ease-in-out infinite alternate;
+    filter: drop-shadow(0 0 10px #6366f1) drop-shadow(0 0 20px #a855f7) drop-shadow(0 0 30px #6366f1);
+  }
+
+  /* Button Hover */
+  a.group:hover span.relative {
+    box-shadow: 0 0 20px #6366f1, 0 0 40px #a855f7, 0 0 60px #6366f1;
+  }
+</style>
+
+
+<!-- Skills Section (Modern Animated Bars) -->
+<section id="skills" class="py-20 bg-gray-100 transition">
+  <div class="container mx-auto px-4 text-center">
+    <h2 class="text-4xl font-bold text-indigo-600 mb-10" data-aos="fade-up">Skills</h2>
+    <div class="max-w-3xl mx-auto space-y-8">
+      <div class="text-left" data-aos="fade-right">
+        <p class="font-semibold mb-2">Python</p>
+        <div class="w-full bg-gray-300 rounded-full overflow-hidden">
+          <div class="bg-indigo-600 skill-fill" data-width="90%"></div>
+        </div>
+      </div>
+      <div class="text-left" data-aos="fade-right" data-aos-delay="100">
+        <p class="font-semibold mb-2">Pandas</p>
+        <div class="w-full bg-gray-300 rounded-full overflow-hidden">
+          <div class="bg-indigo-600 skill-fill" data-width="85%"></div>
+        </div>
+      </div>
+      <div class="text-left" data-aos="fade-right" data-aos-delay="200">
+        <p class="font-semibold mb-2">SQL</p>
+        <div class="w-full bg-gray-300 rounded-full overflow-hidden">
+          <div class="bg-indigo-600 skill-fill" data-width="80%"></div>
+        </div>
+      </div>
+      <div class="text-left" data-aos="fade-right" data-aos-delay="300">
+        <p class="font-semibold mb-2">Machine Learning</p>
+        <div class="w-full bg-gray-300 rounded-full overflow-hidden">
+          <div class="bg-indigo-600 skill-fill" data-width="75%"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Projects Section -->
+<section id="projects" class="py-20">
+  <div class="container mx-auto px-4 text-center">
+    <h2 class="text-4xl font-bold text-indigo-600 mb-10" data-aos="fade-up">Projects</h2>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="project-card bg-white shadow p-6" data-aos="fade-up" data-aos-delay="100">
+        <h3 class="font-bold text-xl mb-2">WordAsh Dictionary</h3>
+        <div class="project-overlay">
+          <a href="https://wordash-ashu-dictionary.streamlit.app/" class="font-semibold hover:underline" target="_blank">View Project</a>
+        </div>
+      </div>
+      <div class="project-card bg-white shadow p-6" data-aos="fade-up" data-aos-delay="200">
+        <h3 class="font-bold text-xl mb-2">Unit Converter</h3>
+        <div class="project-overlay">
+          <a href="https://unit-converter-app-hwvbqzmtloq9dssmuuwceb.streamlit.app/" class="font-semibold hover:underline" target="_blank">View Project</a>
+        </div>
+      </div>
+      <div class="project-card bg-white shadow p-6" data-aos="fade-up" data-aos-delay="300">
+        <h3 class="font-bold text-xl mb-2">Heart Disease Prediction</h3>
+        <div class="project-overlay">
+          <a href="https://github.com/Ammupmanoj/heart_disease_app" class="font-semibold hover:underline" target="_blank">View Project</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="py-20 bg-gray-100 transition">
+  <div class="container mx-auto max-w-xl px-4 text-center">
+    <h2 class="text-4xl font-bold text-indigo-600 mb-10" data-aos="fade-up">Contact Me</h2>
+    <form id="contactForm" class="bg-white p-6 rounded shadow-lg" data-aos="fade-up" data-aos-delay="100">
+      <div class="mb-4 text-left">
+        <label for="name" class="block mb-2 font-semibold">Name</label>
+        <input type="text" id="name" name="name" class="w-full border px-3 py-2 rounded" required>
+      </div>
+      <div class="mb-4 text-left">
+        <label for="email" class="block mb-2 font-semibold">Email</label>
+        <input type="email" id="email" name="email" class="w-full border px-3 py-2 rounded" required>
+      </div>
+      <div class="mb-4 text-left">
+        <label for="message" class="block mb-2 font-semibold">Message</label>
+        <textarea id="message" name="message" class="w-full border px-3 py-2 rounded" rows="5" required></textarea>
+      </div>
+      <button type="submit" class="bg-indigo-600 text-white px-6 py-2 rounded hover:bg-indigo-700 transition animate-bounce">Send Message</button>
+      <p id="status" class="mt-4 text-gray-700"></p>
+    </form>
+  </div>
+</section>
+<!-- Connect With Me Section -->
+<section id="connect" class="py-20 bg-gray-50 text-center">
+  <div class="container mx-auto max-w-4xl" data-aos="fade-up">
+    <h2 class="text-4xl font-bold text-indigo-600 mb-10">📫 Connect With Me</h2>
+    
+    <div class="flex flex-wrap justify-center gap-4">
+      <!-- Email -->
+      <a href="mailto:pmanojammu9@gmail.com" target="_blank" class="px-6 py-3 bg-red-600 text-white font-semibold rounded shadow hover:scale-105 hover:bg-red-700 transition transform duration-300">
+        Email
+      </a>
+      
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/in/ammu-p-manoj" target="_blank" class="px-6 py-3 bg-blue-700 text-white font-semibold rounded shadow hover:scale-105 hover:bg-blue-800 transition transform duration-300">
+        LinkedIn
+      </a>
+      
+      <!-- GitHub -->
+      <a href="https://github.com/Ammupmanoj" target="_blank" class="px-6 py-3 bg-gray-800 text-white font-semibold rounded shadow hover:scale-105 hover:bg-gray-900 transition transform duration-300">
+        GitHub
+      </a>
+      
+      <!-- LeetCode -->
+      <a href="https://leetcode.com/u/Ammupmanoj/" target="_blank" class="px-6 py-3 bg-orange-500 text-white font-semibold rounded shadow hover:scale-105 hover:bg-orange-600 transition transform duration-300">
+        LeetCode
+      </a>
+      
+      <!-- Streamlit -->
+      <a href="https://share.streamlit.io/user/ammupmanoj" target="_blank" class="px-6 py-3 bg-pink-500 text-white font-semibold rounded shadow hover:scale-105 hover:bg-pink-600 transition transform duration-300">
+        Streamlit
+      </a>
+      
+      <!-- Hugging Face -->
+      <a href="https://huggingface.co/ammupmanoj" target="_blank" class="px-6 py-3 bg-yellow-400 text-black font-semibold rounded shadow hover:scale-105 hover:bg-yellow-500 transition transform duration-300">
+        Hugging Face
+      </a>
+      
+      <!-- Kaggle -->
+      <a href="https://www.kaggle.com/ammupmanoj" target="_blank" class="px-6 py-3 bg-blue-400 text-white font-semibold rounded shadow hover:scale-105 hover:bg-blue-500 transition transform duration-300">
+        Kaggle
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CSS for small hover glow (add in <style>) -->
+<style>
+  a:hover {
+    box-shadow: 0 0 15px rgba(99,102,241,0.6), 0 0 30px rgba(99,102,241,0.4);
+  }
+</style>
+
+
+<!-- Footer -->
+<footer class="bg-white py-6 text-center transition">
+  <p>© 2025 Ashu | Professional Portfolio</p>
+</footer>
+
+<!-- JS Libraries -->
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/particles.js"></script>
+<script>
+  // AOS Init
+  AOS.init({ duration: 1000, once: true });
+
+  // Animate Skill Bars
+  const skillFills = document.querySelectorAll('.skill-fill');
+  window.addEventListener('scroll', () => {
+    skillFills.forEach(skill => {
+      const rect = skill.getBoundingClientRect();
+      if(rect.top < window.innerHeight - 50 && !skill.classList.contains('animated')){
+        skill.style.width = skill.getAttribute('data-width');
+        skill.classList.add('animated');
+      }
+    });
+  });
+
+  // Contact Form
+  const form = document.getElementById('contactForm');
+  const status = document.getElementById('status');
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const data = { name: form.name.value, email: form.email.value, message: form.message.value };
+    status.textContent = "Sending...";
+    try{
+      const res = await fetch('http://localhost:5000/api/contact',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify(data)
+      });
+      const result = await res.json();
+      if(res.ok){status.textContent="Message sent successfully! ✅";form.reset();}
+      else{status.textContent=result.error||"Failed to send message ❌";}
+    }catch(err){console.error(err);status.textContent="Error sending message ❌";}
+  });
+
+  // Particles JS
+  particlesJS('particles-js', {
+    particles: { number: { value: 60 }, color: { value: '#6366f1' }, shape: { type:'circle' }, opacity:{ value:0.3 }, size:{ value:4 }, line_linked:{ enable:true, distance:150, color:"#6366f1", opacity:0.3, width:1 }, move:{ enable:true, speed:2 } }
+  });
+
+  // Particle Cursor
+  const cursor = document.createElement('div');
+  cursor.classList.add('particle-cursor');
+  document.body.appendChild(cursor);
+  document.addEventListener('mousemove', e => {
+    cursor.style.transform = `translate(${e.clientX}px, ${e.clientY}px)`;
+  });
+</script>
+</body>
+</html>
